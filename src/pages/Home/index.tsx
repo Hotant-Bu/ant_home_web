@@ -131,7 +131,9 @@ export default function HomePage() {
                           <div className="project-meta">
                             <span className="meta-item">
                               <strong>技术栈：</strong>
-                              {project?.technologies?.join(', ')??'暂无介绍'}
+                              {Array.isArray(project?.technologies)
+                                  ? project.technologies.join(', ')
+                                  : '暂无介绍'}
                             </span>
                             <span className="meta-item">
                               <strong>完成时间：</strong>
